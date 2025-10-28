@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ProyectoArte — Demo Frontend</title>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --card: #f7f7fb;
+      --text: #111827;
+      --muted: #0957f1;
+      --accent: #6d28d9;
+      --accent-2: #06d1f5;
+      --glass: rgba(4, 194, 252, 0.6);
+      --shadow: 0 6px 18px color (13, 86, 233, 0.08);
+      --radius: 12px;
+      --font-sans: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+    }
+    [data-theme='dark']{
+      --bg: #05d2f7;
+      --card: #2dacf5;
+      --text: #e6eef8;
+      --muted: #8917f3;
+      --accent: #7446e0;
+      --accent-2: #4fd1f1;
+      --glass: rgba(8, 209, 245, 0.04);
+      --shadow: 0 8px 24px rgba(96, 12, 252, 0.6);
+    }
+
+    /* Reset + base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--text);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.45; padding:24px;
+    }
+
+    /* Layout */
+    .container{max-width:1100px; margin:0 auto;}
+    header{display:flex;align-items:center;gap:18px;justify-content:space-between;margin-bottom:20px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand h1{margin:0;font-family:var(--font-serif);font-size:22px}
+    nav{display:flex;gap:10px;align-items:center}
+
+    /* Menú - responsive simple */
+    .nav-link{background:transparent;border:0;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:500}
+    .nav-link:hover{background:rgba(39, 185, 243, 0.04)}
+
+    /* Dropdown */
+    .dropdown{position:relative}
+    .dropdown-menu{position:absolute;right:0;top:42px;background:var(--card);box-shadow:var(--shadow);border-radius:10px;padding:8px;min-width:180px;display:none}
+    .dropdown-menu a{display:block;padding:8px;border-radius:8px;text-decoration:none;color:var(--text)}
+    .dropdown-menu a:hover{background:rgba(224, 58, 58, 0.04)}
+    .dropdown.open .dropdown-menu{display:block}
+
+    /* Buttons */
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;box-shadow:var(--shadow)}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.06)}
+    .btn:active{transform:translateY(1px)}
+
+    /* Grid */
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr}}
+
+    /* Card */
+    .card{background:var(--card);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow)}
+
+    /* Gallery images with frame */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media (max-width:740px){.gallery{grid-template-columns:repeat(1,1fr)}}
+    .frame{
+      border-radius:14px;padding:8px;background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(0,0,0,0.02));
+      display:block;box-shadow:inset 0 0 0 6px rgba(255,255,255,0.02), var(--shadow);
+    }
+    .frame img{width:100%;height:220px;object-fit:cover;border-radius:10px;display:block}
+    .caption{font-size:13px;color:var(--muted);margin-top:8px}
+
+    /* Video */
+    .video-wrap{border-radius:10px;padding:8px;background:var(--glass);}
+    video{width:100%;height:auto;border-radius:8px;display:block}
+
+    /* Form */
+    form{display:flex;flex-direction:column;gap:10px}
+    label{font-size:13px}
+    input,textarea,select{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background:transparent;color:var(--text);font-size:14px}
+    .error{color:#dc2626;font-size:13px}
+
+    footer{margin-top:20px;color:var(--muted);font-size:13px}
+
+    /* small helpers */
+    .flex{display:flex;gap:10px;align-items:center}
+    .spacer{flex:1}
+
+    /* micro animation */
+    .btn-primary:hover{transform:translateY(-3px)}
+
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <header>
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#g)"/></svg>
+        <h1>ProyectoArte</h1>
+      </div>
+
+      <nav>
+        <button class="nav-link" data-link="#home">Inicio</button>
+        <button class="nav-link" data-link="#gallery">Galería</button>
+        <div class="dropdown">
+          <button class="nav-link" id="menuBtn">Menú ▾</button>
+          <div class="dropdown-menu" aria-hidden="true">
+            <a href="#features">Características</a>
+            <a href="#demo-form">Contacto</a>
+            <a href="#about">Acerca</a>
+          </div>
+        </div>
+
+        <div class="flex">
+
+          <button class="btn btn-primary" id="themeToggle" aria-pressed="false">Modo noche</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="grid card">
+      <section id="content">
+        <!-- Home -->
+        <article id="home">
+          <h2 style="font-family:var(--font-serif)">Bienvenido a ProyectoArte</h2>
+          <p class="muted">Este espacio celebra la creatividad en todas sus formas. Aquí encontrarás obras, técnicas y reflexiones que muestran cómo el arte transforma emociones en color, forma y expresión. Un lugar para inspirarte, aprender y dejarte llevar por la imaginación.</p>
+
+          
+
+         <!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Video YouTube - simple</title>
+</head>
+<body>
+  
+  <iframe width="560" height="315"
+          src="c:\Users\MINEDUCYT\Downloads\Qué es arte y por qué es difícil definirlo ⎪Curso de CREATIVIDAD.mp4"
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+  </iframe>
+</body>
+</html>
+
+        </article>
+
+        <!-- Gallery (hash route) -->
+        <article id="gallery" style="display:none">
+          <h2>Galería</h2>
+          <p class="caption"> <code>aqui se muestra un poco de lo mejor de nuestra nuestro arte </code></p>
+
+          <!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Mostrar imagen</title>
+</head>
+<body>
+  <h2>la ultima cena</h2>
+  <img src="c:\Users\MINEDUCYT\Desktop\imagenes de web\La-ultima-cena.jpg" alt="La Última Cena representa el momento bíblico en que Jesús anuncia a sus doce apóstoles que uno de ellos lo traicionará" width="400">
+</body>
+</html>
+<!doctype html>
+<html lang="es">
+<head>
+ 
+ 
+    <meta charset="utf-8" />
+  <title>Mostrar imagen</title>
+</head>
+<body>
+  <h2>la noche estrellada </h2>
+  <img src="c:\Users\MINEDUCYT\Desktop\imagenes de web\images.jpg" alt="La Noche Estrellada muestra un paisaje nocturno con un cielo turbulento y lleno de remolinos brillantes de estrellas y luna" width="400">
+</body>
+</html>
+<!doctype html>
+<html lang="es">
+<head>
+ 
+ 
+    <meta charset="utf-8" />
+  <title>Mostrar imagen</title>
+</head>
+<body>
+  <h2>Mona lisa</h2>
+  <img src="c:\Users\MINEDUCYT\Desktop\imagenes de web\960px-Gioconda_(copia_del_Museo_del_Prado_restaurada).jpg" alt="La Mona Lisa es uno de los retratos más famosos del mundo." width="400">
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi Página</title>
+</head>
+<body>
+  <p style="text-align:center; font-size:12px; color:gray;">
+    Creadores<b> Madelim Benitez, Ariana Medina, Flor Martinez
+        G11
+    </b>
+  </p>
+</body>
+</html>
+
+        </article>
+
+        <!-- Demo form -->
+        <article id="demo-form" style="display:none">
+          <h2>Contacto </h2>
+          <form id="contactForm" novalidate>
+            <div>
+              <label for="name">Nombre *</label>
+              <input id="name" name="name" type="text" required minlength="2">
+              <div class="error" id="err-name"></div>
+            </div>
+
+            <div>
+              <label for="email">numero de telefono  *</label>
+              <input id="email" name="email" type="email" required>
+              <div class="error" id="err-email"></div>
+            </div>
+
+            <div>
+              <label for="reason">Razón</label>
+              <select id="reason" name="reason">
+                <option value="pregunta">Pregunta</option>
+                <option value="colaboracion">Colaboración</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message">Mensaje *</label>
+              <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+              <div class="error" id="err-message"></div>
+            </div>
+
+            <div class="flex">
+              <button class="btn btn-primary" type="submit">Enviar </button>
+              <button class="btn btn-ghost" type="button" id="clearBtn">Limpiar</button>
+              <div class="spacer"></div>
+            </div>
+
+            <div id="formResult" class="caption" aria-live="polite"></div>
+          </form>
+        </article>
+
+        <!-- About -->
+        <article id="about" style="display:none">
+          <h2>Acerca</h2>
+          <p> Recuerda: sin usuario no se envían correos ni se guardan pedidos en una base de datos real.</p>
+        </article>
+
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>Panel rápido</h3>
+          <p class="caption">Preferencias</p>
+          <div class="flex">
+            <label for="accent">Color accent</label>
+            <input id="accent" type="color" value="#6d28d9">
+          </div>
+          <p class="caption" style="margin-top:8px">Acciones</p>
+          <div class="flex">
+            <button class="btn btn-ghost" id="exportBtn">Exportar</button>
+            <button class="btn btn-ghost" id="importBtn">Importar</button>
+          </div>
+        </div>
+
+        
+
+        <footer>
+          <p>ProyectoArte •</p>
+        </footer>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // --- RUTEO SIMPLE POR HASH ---
+    function showSection(hash){
+      const ids = ['home','gallery','demo-form','about'];
+      let target = (hash||'#home').replace('#','');
+      if(!ids.includes(target)) target='home';
+      ids.forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) el.style.display = (id===target)?'block':'none';
+      });
+      // active nav styling (simple)
+      document.querySelectorAll('[data-link]').forEach(b=>{
+        b.style.opacity = (b.getAttribute('data-link')===('#'+target))?1:0.7;
+      });
+    }
+    window.addEventListener('hashchange',()=> showSection(location.hash));
+    showSection(location.hash);
+
+    // --- DROPDOWN ---
+    const menu = document.querySelector('.dropdown');
+    document.getElementById('menuBtn').addEventListener('click',()=> menu.classList.toggle('open'));
+    document.addEventListener('click',e=>{ if(!menu.contains(e.target) && !e.target.matches('#menuBtn')) menu.classList.remove('open') });
+
+    // --- NAV BUTTONS ---
+    document.querySelectorAll('[data-link]').forEach(btn=>{
+      btn.addEventListener('click',e=>{ location.hash = btn.getAttribute('data-link'); })
+    });
+
+    // --- THEME TOGGLE + guarda en localStorage ---
+    const themeBtn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    function applyTheme(t){
+      if(t==='dark'){
+        root.setAttribute('data-theme','dark');
+        themeBtn.textContent='Modo claro';
+        themeBtn.setAttribute('aria-pressed','true');
+      } else {
+        root.removeAttribute('data-theme');
+        themeBtn.textContent='Modo noche';
+        themeBtn.setAttribute('aria-pressed','false');
+      }
+      localStorage.setItem('pa_theme', t);
+    }
+    themeBtn.addEventListener('click',()=>{
+      const cur = localStorage.getItem('pa_theme')||'light';
+      applyTheme(cur==='dark'?'light':'dark');
+    });
+    // aplica al cargar
+    applyTheme(localStorage.getItem('pa_theme')||'light');
+
+    // --- Cambiar color accent dinámicamente ---
+    const accent = document.getElementById('accent');
+    accent.addEventListener('input', (e)=>{
+      document.documentElement.style.setProperty('--accent', e.target.value);
+    });
+
+    // --- FORM: validación simple y guardado en localStorage ---
+    const form = document.getElementById('contactForm');
+    const result = document.getElementById('formResult');
+
+    function validateEmail(email){
+      // validación simple (no perfecta)
+      return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+    }
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      // limpiar errores
+      document.getElementById('err-name').textContent='';
+      document.getElementById('err-email').textContent='';
+      document.getElementById('err-message').textContent='';
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      let ok = true;
+      if(name.length < 2){ document.getElementById('err-name').textContent='Nombre muy corto'; ok=false }
+      if(!validateEmail(email)){ document.getElementById('err-email').textContent='Email inválido'; ok=false }
+      if(message.length < 10){ document.getElementById('err-message').textContent='Mensaje demasiado corto'; ok=false }
+
+      if(!ok) return;
+
+      // guardar demo en localStorage
+      const stored = JSON.parse(localStorage.getItem('pa_contacts')||'[]');
+      stored.push({name, email, reason: form.reason.value, message, created: new Date().toISOString()});
+      localStorage.setItem('pa_contacts', JSON.stringify(stored));
+
+      result.textContent = 'Mensaje guardado en localStorage. Puedes exportarlo desde el panel.';
+      form.reset();
+    });
+
+    // limpiar
+    document.getElementById('clearBtn').addEventListener('click', ()=>{ form.reset(); result.textContent='Formulario limpiado.' });
+
+    // --- EXPORT / IMPORT demo ---
+    document.getElementById('exportBtn').addEventListener('click', ()=>{
+      const data = {
+        theme: localStorage.getItem('pa_theme')||'light',
+        contacts: JSON.parse(localStorage.getItem('pa_contacts')||'[]')
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='proyectoarte_export.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+    document.getElementById('importBtn').addEventListener('click', ()=>{
+      const json = prompt('Pega aquí un JSON  para importar (o cancelar)');
+      if(!json) return;
+      try{
+        const obj = JSON.parse(json);
+        if(obj.theme) localStorage.setItem('pa_theme', obj.theme);
+        if(obj.contacts) localStorage.setItem('pa_contacts', JSON.stringify(obj.contacts));
+        alert('Importación completada. Recarga la página si no ves los cambios.');
+      }catch(err){ alert('JSON inválido') }
+    });
+
+    // --- Guardar preferencia demo ---
+    document.getElementById('saveBtn').addEventListener('click', ()=>{
+      const demo = {savedAt: new Date().toISOString(), theme: localStorage.getItem('pa_theme')||'light'};
+      localStorage.setItem('pa_demo_save', JSON.stringify(demo));
+      alert('Preferencias guardadas en localStorage (demo).');
+    });
+
+    // Accessibility: focus outline when keyboard used
+    (function(){
+      function handleFirstTab(e){ if(e.key==='Tab') document.body.classList.add('user-is-tabbing'); window.removeEventListener('keydown', handleFirstTab) }
+      window.addEventListener('keydown', handleFirstTab);
+    })();
+
+    // Small enhancement: prefill form from last contact saved
+    (function(){
+      const contacts = JSON.parse(localStorage.getItem('pa_contacts')||'[]');
+      if(contacts.length){
+        const last = contacts[contacts.length-1];
+        // no sobrescribir si ya hay algo
+        if(!form.name.value) form.name.value = last.name || '';
+        if(!form.email.value) form.email.value = last.email || '';
+        if(!form.message.value) form.message.value = last.message || '';
+      }
+    })();
+
+
+  </script>
+</body>
+</html>
